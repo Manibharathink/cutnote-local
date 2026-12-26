@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+*.mp4
+*.mov
+*.mkv
+*.webm
+!examples/crossing.webm
+*-review.csv
+!examples/crossing-review.csv
+*-review.json

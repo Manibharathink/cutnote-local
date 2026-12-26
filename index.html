@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; media-src 'self' blob: data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Cutnote Local · Video review</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l14-9Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="5"/></symbol>
+<symbol id="skip" viewBox="0 0 24 24"><path d="M5 5v14l11-7Zm14 0v14"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4-12 12H4Zm9-9 4 4"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M5 12V8a2 2 0 0 1 2-2h12l-3-3m3 3-3 3m3 3v4a2 2 0 0 1-2 2H5l3 3m-3-3 3-3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></symbol>
+</svg>
+<header><div class="wrap row">
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true" class="logo"><path d="M3 3h26v26H3Z" rx="4" fill="currentColor" stroke="none"/><path d="M9 23 15 9h8l-6 14-2-5Z" stroke="#111413" fill="#111413"/></svg>Cutnote <span>Local</span></h1>
+  <span class="privacy"><svg><use href="#lock"/></svg> Video stays on this device</span>
+  <button id="help">Guide / தமிழ்</button>
+  <button class="accent" id="open"><svg><use href="#up"/></svg> Open video</button>
+  <input type="file" id="file" accept="video/*" hidden>
+</div></header>
+<main class="wrap">
+  <div class="title row"><span class="badge" id="mode">DEMO</span><h2 id="filename">crossing.webm</h2><span id="info"></span><span class="spacer"></span><button id="demo" hidden>Try demo</button></div>
+  <div id="flash" role="status" aria-live="polite" hidden></div>
+  <div class="workspace">
+  <section aria-label="Video and annotation">
+    <div class="player panel" id="drop">
+      <div id="stage"><video playsinline preload="auto" aria-label="Video under review"></video>
+        <button id="overlay" aria-label="Play video"><svg><use href="#play"/></svg></button>
+      </div>
+      <div class="transport">
+        <div class="track"><div id="markers" aria-hidden="true"></div>
+          <input id="seek" type="range" min="0" max="12000" step="1" value="0" aria-label="Video position">
+        </div>
+        <div class="row controls">
+          <button id="toggle" aria-label="Play"><svg><use href="#play"/></svg></button>
+          <button id="back" aria-label="Back 100 milliseconds" title="Back 0.1 s"><svg style="transform:scaleX(-1)"><use href="#skip"/></svg></button>
+          <button id="next" aria-label="Forward 100 milliseconds" title="Forward 0.1 s"><svg><use href="#skip"/></svg></button>
+          <span class="time"><b id="now">00:00:00.000</b> <span id="total"></span></span><span class="spacer"></span>
+          <select id="rate" aria-label="Playback speed"><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          <button id="volume" aria-label="Mute"><svg><use href="#sound"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <form class="panel" id="compose">
+      <div class="row marks">
+        <button id="setIn" type="button" title="Set start to playhead (I)">Set in <kbd>I</kbd></button>
+        <input aria-label="Start time" type="text" id="start" placeholder="Playhead" maxlength="18" autocomplete="off">
+        <span aria-hidden="true">→</span>
+        <button id="setOut" type="button" title="Set end to playhead (O)">Set out <kbd>O</kbd></button>
+        <input aria-label="End time" type="text" id="end" placeholder="Optional" maxlength="18" autocomplete="off">
+        <button type="button" class="bare" id="clear" aria-label="Clear time selection" title="Clear time selection">×</button>
+      </div>
+      <label class="sr" for="note">Feedback</label>
+      <textarea id="note" required rows="2" placeholder="What needs to change? Type to pause and pin the time…" maxlength="1000"></textarea>
+      <div class="row formbottom">
+        <select id="kind" aria-label="Category"></select>
+        <span id="hint">Ctrl / ⌘ + Enter</span><span class="spacer"></span>
+        <button type="button" id="cancel" hidden>Cancel</button>
+        <button class="accent" id="add">+ Add note</button>
+      </div>
+    </form>
+  </section>
+  <aside class="panel" aria-label="Notes">
+    <div class="asideTop">
+      <div class="row"><h2>Review notes <span id="count"></span></h2><span class="spacer"></span>
+        <button id="export"><svg><use href="#down"/></svg>Export CSV</button>
+      </div>
+      <div class="tabs row" role="group" aria-label="Filter notes">
+        <button data-filter="All" aria-pressed="true">All</button>
+        <button data-filter="Open" aria-pressed="false">Open</button>
+        <button data-filter="Done" aria-pressed="false">Done</button>
+      </div>
+    </div>
+    <div id="notes"></div>
+    <div class="session">
+      <button id="share" disabled>Copy open notes</button>
+      <div class="row"><button id="save">Save session</button><button id="restore">Load session</button></div>
+      <input id="import" hidden type="file" accept=".json,application/json">
+      <p id="state">Save JSON to resume with the same video.</p>
+    </div>
+  </aside>
+  </div>
+  <footer class="row"><span><kbd>Space</kbd> Play / pause</span><span><kbd>←</kbd> <kbd>→</kbd> ±0.1 s</span><span><kbd>M</kbd> Pin note</span><span class="spacer"></span><span>Cutnote Local · 1.0.0</span></footer>
+</main>
+<dialog id="summary" aria-labelledby="summaryTitle">
+  <div class="row"><h2 id="summaryTitle">Open notes</h2><span class="spacer"></span><button id="endSummary">Close</button></div>
+  <p>Ready for a message. Review the text before sharing. The video and filename are omitted.</p>
+  <textarea id="summaryText" aria-label="Open notes for sharing" readonly rows="8"></textarea>
+  <div class="row"><button id="copy" class="accent">Copy text</button><span id="copyStatus" role="status"></span></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="row"><h2 id="guideTitle">Review a cut</h2><span class="spacer"></span><button id="close">Close</button></div>
+  <p>Open a video or drop one on the player. Press <b>M</b> to pause and write at the playhead. For a range, press <b>I</b>, move forward, then <b>O</b>. You can also enter seconds or HH:MM:SS.mmm. Times are elapsed, not frame numbers.</p>
+  <p>Click a timestamp to jump. Loop a range to rehearse it. Copy open notes prepares unfinished feedback for a message. Export CSV includes all notes, even hidden ones. Save the JSON session before leaving. Reopen the same clip, then load that JSON. Files contain notes and the clip name, never the video.</p>
+  <h3 lang="ta">தமிழில் தொடங்க</h3>
+  <p lang="ta">Open video மூலம் வீடியோவைத் திறக்கவும். குறிப்பு வேண்டிய இடத்தில் M அழுத்தவும். ஒரு பகுதிக்கு I மூலம் தொடக்கத்தையும் O மூலம் முடிவையும் தேர்வு செய்யவும். தமிழில் எழுதி Add note அழுத்தவும்.</p>
+  <p lang="ta">முடிக்காத குறிப்புகளை மட்டும் பகிர Copy open notes அழுத்தவும். எல்லாக் குறிப்புகளையும் Export CSV மூலம் பெறலாம். மீண்டும் திருத்த Save session அழுத்தி JSON சேமிக்கவும். அதே வீடியோவைத் திறந்து Load session மூலம் JSON கோப்பைத் தேர்வு செய்யவும். தானாகச் சேமிக்கப்படாது.</p>
+</dialog>
+<script src="core.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
