@@ -1,5 +1,7 @@
 # Cutnote Local
 
+**[Open the live editor](https://manibharathink.github.io/cutnote-local/)** · [Download the offline HTML](https://github.com/Manibharathink/cutnote-local/releases/download/v1.0.0/Cutnote-Local.html) · [Share feedback](https://github.com/Manibharathink/cutnote-local/issues)
+
 Review a video on your device. Pin a single moment, mark a span, replay that span and give the editor a timestamped list. Copy **only open notes** for a message, or export **all notes** as a Tamil-friendly CSV. No account, server, installation or API key is required.
 
 ![Cutnote editor showing the original sunset clip, time controls and bilingual review notes](docs/preview.png)
